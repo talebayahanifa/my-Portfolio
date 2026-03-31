@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taleb Aya Hanifa — Biotechnology Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css" />
+  <style>
+    :root {
+      --cream: #FFF6F9;
+      /* soft pink cream */
+      --warm: #FDECEF;
+      /* blush background */
+      --sage: #CBA6F7;
+      /* soft lavender */
+      --sage-dk: #9D7AE0;
+      /* deeper lavender */
+      --rose: #FF8FAB;
+      /* main pink */
+      --rose-lt: #FFD6E0;
+      /* light pink */
+      --ink: #3A2E39;
+      /* soft dark (not harsh black) */
+      --ink-lt: #7A6A75;
+      /* muted text */
+      --white: #FFFFFF;
+      --r: 1.6rem;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ─────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 1.1rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(249, 245, 238, 0.82);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(196, 137, 122, 0.15);
+      transition: box-shadow .3s;
+    }
+
+    nav.scrolled {
+      box-shadow: 0 4px 24px rgba(78, 114, 96, 0.08);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--sage-dk);
+      letter-spacing: .02em;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: .85rem;
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--ink-lt);
+      text-decoration: none;
+      position: relative;
+      transition: color .25s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 0;
+      height: 1.5px;
+      background: var(--rose);
+      transition: width .3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--sage-dk);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .nav-burger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--ink);
+      border-radius: 2px;
+      transition: .3s;
+    }
+
+    /* ── HERO ────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 6vw 4rem;
+      gap: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-circle {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-bg-circle.c1 {
+      width: 520px;
+      height: 520px;
+      top: -120px;
+      right: -80px;
+      background: radial-gradient(circle, rgba(196, 137, 122, .18) 0%, transparent 70%);
+    }
+
+    .hero-bg-circle.c2 {
+      width: 380px;
+      height: 380px;
+      bottom: -100px;
+      left: -60px;
+      background: radial-gradient(circle, rgba(122, 158, 135, .15) 0%, transparent 70%);
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      font-size: .78rem;
+      font-weight: 500;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 1.4rem;
+      opacity: 0;
+      animation: fadeUp .7s .2s ease forwards;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1.5px;
+      background: var(--rose);
+    }
+
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--ink);
+      margin-bottom: .5rem;
+      opacity: 0;
+      animation: fadeUp .7s .35s ease forwards;
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--sage-dk);
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+      font-weight: 400;
+      color: var(--ink-lt);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp .7s .5s ease forwards;
+    }
+
+    .hero-desc {
+      font-size: .95rem;
+      color: var(--ink-lt);
+      max-width: 440px;
+      line-height: 1.8;
+      margin-bottom: 2.8rem;
+      opacity: 0;
+      animation: fadeUp .7s .65s ease forwards;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp .7s .8s ease forwards;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .8rem 2rem;
+      border-radius: 100px;
+      font-size: .88rem;
+      font-weight: 500;
+      letter-spacing: .04em;
+      text-decoration: none;
+      transition: all .3s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--sage-dk);
+      color: var(--white);
+      box-shadow: 0 8px 24px rgba(78, 114, 96, .25);
+    }
+
+    .btn-primary:hover {
+      background: var(--sage);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(78, 114, 96, .3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid rgba(44, 44, 44, .25);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--rose);
+      color: var(--rose);
+      transform: translateY(-2px);
+    }
+
+    /* hero image */
+    .hero-visual {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      animation: fadeIn .9s .5s ease forwards;
+    }
+
+    .hero-img-wrap {
+      position: relative;
+      width: 340px;
+      height: 420px;
+    }
+
+    .hero-img-bg {
+      position: absolute;
+      inset: 0;
+      border-radius: 60% 40% 55% 45% / 50% 55% 45% 50%;
+      background: linear-gradient(135deg, var(--rose-lt) 0%, var(--warm) 60%, rgba(122, 158, 135, .25) 100%);
+      animation: morphBlob 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes morphBlob {
+      0% {
+        border-radius: 60% 40% 55% 45% / 50% 55% 45% 50%;
+      }
+
+      50% {
+        border-radius: 45% 55% 40% 60% / 55% 45% 60% 40%;
+      }
+
+      100% {
+        border-radius: 55% 45% 60% 40% / 40% 60% 50% 55%;
+      }
+    }
+
+    .hero-img-inner {
+      position: absolute;
+      inset: 20px;
+      border-radius: 55% 45% 50% 50% / 50% 55% 45% 50%;
+      overflow: hidden;
+      background: var(--warm);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    /* Decorative initials when no photo */
+    .hero-initials {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 6rem;
+      font-weight: 600;
+      color: rgba(78, 114, 96, .18);
+      line-height: 1;
+      user-select: none;
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: -12px;
+      left: -12px;
+      background: var(--white);
+      border-radius: 16px;
+      padding: .9rem 1.4rem;
+      box-shadow: 0 8px 32px rgba(44, 44, 44, .12);
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      font-size: .82rem;
+      font-weight: 500;
+    }
+
+    .hero-badge-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--sage), var(--sage-dk));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: .85rem;
+    }
+
+    .hero-dna {
+      position: absolute;
+      top: 20px;
+      right: -20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      opacity: .15;
+    }
+
+    .dna-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--sage-dk);
+      animation: dnaPulse 2s ease-in-out infinite;
+    }
+
+    .dna-dot:nth-child(2n) {
+      background: var(--rose);
+      align-self: flex-end;
+    }
+
+    @keyframes dnaPulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: .6;
+      }
+
+      50% {
+        transform: scale(1.4);
+        opacity: 1;
+      }
+    }
+
+    .dna-dot:nth-child(2) {
+      animation-delay: .2s;
+    }
+
+    .dna-dot:nth-child(3) {
+      animation-delay: .4s;
+    }
+
+    .dna-dot:nth-child(4) {
+      animation-delay: .6s;
+    }
+
+    .dna-dot:nth-child(5) {
+      animation-delay: .8s;
+    }
+
+    .dna-dot:nth-child(6) {
+      animation-delay: 1s;
+    }
+
+    /* ── SECTION SHELL ───────────────────────────── */
+    section {
+      padding: 6rem 6vw;
+    }
+
+    section:nth-child(even) {
+      background: var(--warm);
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: .75rem;
+      font-weight: 500;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 1rem;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1.5px;
+      background: var(--rose);
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--sage-dk);
+    }
+
+    .section-sub {
+      font-size: .95rem;
+      color: var(--ink-lt);
+      max-width: 520px;
+      margin-bottom: 3.5rem;
+    }
+
+    /* ── ABOUT ────────────────────────────────────── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      font-size: .95rem;
+      color: var(--ink-lt);
+      margin-bottom: 1rem;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 1.8rem 1.4rem;
+      box-shadow: 0 4px 20px rgba(44, 44, 44, .06);
+      border: 1px solid rgba(196, 137, 122, .1);
+      transition: transform .3s, box-shadow .3s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 36px rgba(44, 44, 44, .1);
+    }
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--sage-dk);
+      margin-bottom: .3rem;
+    }
+
+    .stat-label {
+      font-size: .8rem;
+      color: var(--ink-lt);
+      font-weight: 500;
+    }
+
+    .lang-row {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .lang-item {}
+
+    .lang-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: .85rem;
+      margin-bottom: .4rem;
+    }
+
+    .lang-name {
+      font-weight: 500;
+    }
+
+    .lang-level {
+      color: var(--ink-lt);
+      font-size: .78rem;
+    }
+
+    .lang-bar {
+      height: 4px;
+      background: rgba(44, 44, 44, .1);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .lang-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--sage), var(--rose));
+    }
+
+    /* ── SKILLS ──────────────────────────────────── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .skill-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2rem 1.6rem;
+      border: 1px solid rgba(122, 158, 135, .15);
+      transition: all .35s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: linear-gradient(135deg, rgba(122, 158, 135, .08), rgba(196, 137, 122, .05));
+      transition: opacity .35s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(44, 44, 44, .1);
+    }
+
+    .skill-card:hover::before {
+      opacity: 1;
+    }
+
+    .skill-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--sage), var(--sage-dk));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 1rem;
+      margin-bottom: 1.2rem;
+      box-shadow: 0 6px 16px rgba(78, 114, 96, .25);
+    }
+
+    .skill-card:nth-child(2n) .skill-icon {
+      background: linear-gradient(135deg, var(--rose-lt), var(--rose));
+      box-shadow: 0 6px 16px rgba(196, 137, 122, .25);
+    }
+
+    .skill-name {
+      font-weight: 500;
+      font-size: .95rem;
+      margin-bottom: .4rem;
+    }
+
+    .skill-icon .devicon-python-plain {
+      font-size: 1.3rem;
+      color: var(--white);
+    }
+
+    .skill-desc {
+      font-size: .82rem;
+      color: var(--ink-lt);
+      line-height: 1.6;
+    }
+
+    /* ── EXPERIENCE ──────────────────────────────── */
+    .timeline {
+      position: relative;
+      padding-left: 2.5rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 1.5px;
+      background: linear-gradient(to bottom, var(--sage), var(--rose), transparent);
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 3rem;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: opacity .5s, transform .5s;
+    }
+
+    .tl-item.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .tl-dot {
+      position: absolute;
+      left: -2.58rem;
+      top: .35rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--sage-dk);
+      border: 3px solid var(--cream);
+      box-shadow: 0 0 0 2px var(--sage-dk);
+    }
+
+    section:nth-child(even) .tl-dot {
+      border-color: var(--warm);
+    }
+
+    .tl-meta {
+      font-size: .78rem;
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: .4rem;
+    }
+
+    .tl-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: .2rem;
+    }
+
+    .tl-org {
+      font-size: .88rem;
+      color: var(--ink-lt);
+      margin-bottom: .8rem;
+    }
+
+    .tl-bullets {
+      list-style: none;
+    }
+
+    .tl-bullets li {
+      font-size: .88rem;
+      color: var(--ink-lt);
+      padding-left: 1.2rem;
+      position: relative;
+      margin-bottom: .3rem;
+    }
+
+    .tl-bullets li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--sage);
+      font-size: .8rem;
+    }
+
+    /* ── EDUCATION ───────────────────────────────── */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .edu-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 2.2rem 2rem;
+      box-shadow: 0 4px 20px rgba(44, 44, 44, .06);
+      border-left: 4px solid var(--sage-dk);
+      transition: all .3s;
+    }
+
+    .edu-card:nth-child(2n) {
+      border-left-color: var(--rose);
+    }
+
+    .edu-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 40px rgba(44, 44, 44, .1);
+    }
+
+    .edu-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .35rem .9rem;
+      border-radius: 100px;
+      background: rgba(122, 158, 135, .12);
+      color: var(--sage-dk);
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+
+    .edu-card:nth-child(2n) .edu-badge {
+      background: rgba(196, 137, 122, .12);
+      color: var(--rose);
+    }
+
+    .edu-degree {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: .4rem;
+    }
+
+    .edu-inst {
+      font-size: .88rem;
+      color: var(--ink-lt);
+      margin-bottom: .8rem;
+    }
+
+    .edu-detail {
+      font-size: .82rem;
+      color: var(--sage-dk);
+      font-weight: 500;
+    }
+
+    /* ── CERTIFICATIONS ──────────────────────────── */
+    .cert-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .cert-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      padding: .7rem 1.4rem;
+      border-radius: 100px;
+      background: var(--white);
+      border: 1px solid rgba(122, 158, 135, .2);
+      font-size: .85rem;
+      font-weight: 500;
+      box-shadow: 0 2px 10px rgba(44, 44, 44, .05);
+      transition: all .3s;
+    }
+
+    .cert-pill i {
+      color: var(--sage-dk);
+    }
+
+    .cert-pill:hover {
+      background: var(--sage-dk);
+      color: var(--white);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(78, 114, 96, .25);
+    }
+
+    .cert-pill:hover i {
+      color: var(--white);
+    }
+
+    /* ── CONTACT ─────────────────────────────────── */
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      padding: 1.4rem 1.6rem;
+      background: var(--white);
+      border-radius: 18px;
+      box-shadow: 0 3px 16px rgba(44, 44, 44, .06);
+      text-decoration: none;
+      color: var(--ink);
+      transition: all .3s;
+    }
+
+    .contact-item:hover {
+      transform: translateX(6px);
+      box-shadow: 0 8px 28px rgba(44, 44, 44, .1);
+    }
+
+    .ci-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .95rem;
+      flex-shrink: 0;
+    }
+
+    .ci-phone .ci-icon {
+      background: rgba(122, 158, 135, .15);
+      color: var(--sage-dk);
+    }
+
+    .ci-email .ci-icon {
+      background: rgba(196, 137, 122, .15);
+      color: var(--rose);
+    }
+
+    .ci-loc .ci-icon {
+      background: rgba(78, 114, 96, .12);
+      color: var(--sage-dk);
+    }
+
+    .ci-label {
+      font-size: .75rem;
+      color: var(--ink-lt);
+      margin-bottom: .15rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .ci-value {
+      font-size: .92rem;
+      font-weight: 500;
+    }
+
+    .contact-message {
+      background: var(--white);
+      border-radius: 28px;
+      padding: 3rem 2.4rem;
+      box-shadow: 0 4px 24px rgba(44, 44, 44, .07);
+    }
+
+    .contact-message h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 300;
+      margin-bottom: 1rem;
+    }
+
+    .contact-message p {
+      font-size: .9rem;
+      color: var(--ink-lt);
+      margin-bottom: 2rem;
+      line-height: 1.8;
+    }
+
+    /* ── FOOTER ──────────────────────────────────── */
+    footer {
+      background: var(--ink);
+      color: rgba(255, 255, 255, .5);
+      text-align: center;
+      padding: 2.5rem;
+      font-size: .8rem;
+      letter-spacing: .04em;
+    }
+
+    footer span {
+      color: var(--rose);
+    }
+
+    /* ── ANIMATIONS ──────────────────────────────── */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── RESPONSIVE ──────────────────────────────── */
+    @media (max-width: 900px) {
+      #hero {
+        grid-template-columns: 1fr;
+        padding-top: 7rem;
+      }
+
+      .hero-visual {
+        display: none;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 70vw;
+        max-width: 280px;
+        background: var(--cream);
+        padding: 6rem 2rem 2rem;
+        gap: 1.5rem;
+        box-shadow: -8px 0 40px rgba(44, 44, 44, .1);
+        z-index: 99;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        font-size: 1.1rem;
+      }
+
+      .nav-burger {
+        display: flex;
+        z-index: 101;
+      }
+    }
+
+    @media (max-width: 560px) {
+      section {
+        padding: 4rem 5vw;
+      }
+
+      .about-stats {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── NAV ─────────────────────────────────────── -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">Aya Hanifa</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-burger" id="burger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- ── HERO ────────────────────────────────────── -->
+  <section id="hero">
+    <div class="hero-bg-circle c1"></div>
+    <div class="hero-bg-circle c2"></div>
+
+    <div class="hero-text">
+      <p class="hero-eyebrow">Biotechnology Researcher</p>
+      <h1 class="hero-name">Taleb <em>Aya Hanifa</em></h1>
+      <p class="hero-title">Microbial Biotechnology · Bioinformatics · Science Communication</p>
+      <p class="hero-desc">
+        A passionate biotechnology student combining scientific rigor with leadership and cultural engagement.
+        Dedicated to developing innovative solutions and pursuing advanced research opportunities internationally.
+      </p>
+      <div class="hero-cta">
+        <a href="#experience" class="btn btn-primary"><i class="fa-solid fa-flask"></i> View Experience</a>
+        <a href="#contact" class="btn btn-outline"><i class="fa-solid fa-paper-plane"></i> Get in Touch</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-img-wrap">
+        <div class="hero-img-bg"></div>
+        <div class="hero-img-inner">
+          <span class="hero-initials">TAH</span>
+        </div>
+        <div class="hero-badge">
+          <div class="hero-badge-icon"><i class="fa-solid fa-dna"></i></div>
+          <div>
+            <div style="font-size:.7rem;color:var(--ink-lt);text-transform:uppercase;letter-spacing:.06em">Baccalauréat
+            </div>
+            <div style="font-weight:600;color:var(--sage-dk);">15.47 / 20</div>
+          </div>
+        </div>
+        <div class="hero-dna">
+          <div class="dna-dot"></div>
+          <div class="dna-dot"></div>
+          <div class="dna-dot"></div>
+          <div class="dna-dot"></div>
+          <div class="dna-dot"></div>
+          <div class="dna-dot"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ABOUT ────────────────────────────────────── -->
+  <section id="about">
+    <div class="section-label reveal">About Me</div>
+    <h2 class="section-title reveal">Science meets <em>creativity</em></h2>
+
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          I'm a biotechnology student at the National Higher School of Biotechnology in Constantine, specialising in
+          microbial biotechnology. My academic journey is driven by a deep fascination with the intersection of science
+          and real-world impact.
+        </p>
+        <p>
+          Alongside research, I actively engage in leadership and cultural activities — organising events, performing in
+          theatre, and participating in scientific clubs. I believe that great scientists are also communicators,
+          collaborators, and lifelong learners.
+        </p>
+        <p>
+          My goal is to contribute to innovative biotechnological solutions, with a long-term vision of pursuing
+          advanced international research opportunities.
+        </p>
+
+        <div class="lang-row" style="margin-top:2.4rem">
+          <p
+            style="font-weight:500;font-size:.88rem;margin-bottom:.6rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-lt)">
+            Languages</p>
+          <div class="lang-item">
+            <div class="lang-top"><span class="lang-name">Arabic</span><span class="lang-level">Native</span></div>
+            <div class="lang-bar">
+              <div class="lang-fill" style="width:100%"></div>
+            </div>
+          </div>
+          <div class="lang-item">
+            <div class="lang-top"><span class="lang-name">French</span><span
+                class="lang-level">Upper-Intermediate</span></div>
+            <div class="lang-bar">
+              <div class="lang-fill" style="width:72%"></div>
+            </div>
+          </div>
+          <div class="lang-item">
+            <div class="lang-top"><span class="lang-name">English</span><span
+                class="lang-level">Upper-Intermediate</span></div>
+            <div class="lang-bar">
+              <div class="lang-fill" style="width:72%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-stats reveal">
+        <div class="stat-card">
+          <div class="stat-num">3+</div>
+          <div class="stat-label">Years of Academic Research</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">4</div>
+          <div class="stat-label">Professional Certifications</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Languages Spoken</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Internship Placements</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SKILLS ──────────────────────────────────── -->
+  <section id="skills">
+    <div class="section-label reveal">Core Competencies</div>
+    <h2 class="section-title reveal">What I <em>bring</em></h2>
+    <p class="section-sub reveal">A blend of laboratory science, computational tools, and interpersonal leadership.</p>
+
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-icon"><i class="fa-solid fa-microscope"></i></div>
+        <div class="skill-name">Scientific Research & Analysis</div>
+        <div class="skill-desc">Designing and executing biological experiments with rigorous methodology and critical
+          evaluation.</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon"><i class="fa-solid fa-virus"></i></div>
+        <div class="skill-name">Microbial Biotechnology</div>
+        <div class="skill-desc">Core knowledge in microbial systems, culture techniques, and their biotechnological
+          applications.</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon"><i class="fa-solid fa-dna"></i></div>
+        <div class="skill-name">Bioinformatics</div>
+        <div class="skill-desc">Familiarity with NCBI, sequence retrieval, and biological dataset analysis using
+          computational tools.</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon"><i class="devicon-python-plain"></i></div>
+        <div class="skill-name">Python Programming</div>
+        <div class="skill-desc">Introduction to Python for scientific applications, data processing, and problem-solving
+          approaches.</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon"><i class="fa-solid fa-person-chalkboard"></i></div>
+        <div class="skill-name">Scientific Presentation</div>
+        <div class="skill-desc">Communicating complex ideas to diverse audiences with clarity and confidence.</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon"><i class="fa-solid fa-brain"></i></div>
+        <div class="skill-name">Artificial Neural Networks</div>
+        <div class="skill-desc">Foundational understanding of ANN architectures for biological modelling and prediction
+          tasks.</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon"><i class="fa-solid fa-calendar-check"></i></div>
+        <div class="skill-name">Event Organisation</div>
+        <div class="skill-desc">Planning and coordinating scientific and cultural events, from awareness campaigns to
+          workshops.</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon"><i class="fa-solid fa-users"></i></div>
+        <div class="skill-name">Leadership & Teamwork</div>
+        <div class="skill-desc">Leading diverse teams, fostering collaboration, and driving shared goals in dynamic
+          environments.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── EXPERIENCE ──────────────────────────────── -->
+  <section id="experience">
+    <div class="section-label reveal">Professional Journey</div>
+    <h2 class="section-title reveal">Experience &amp; <em>activities</em></h2>
+    <p class="section-sub reveal">Combining research practice with leadership and community involvement.</p>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-meta">Leadership · Ongoing</div>
+        <div class="tl-title">Active Member</div>
+        <div class="tl-org">The Algerian Leader Ladies Club</div>
+        <ul class="tl-bullets">
+          <li>Organisation of scientific and cultural events</li>
+          <li>Leadership and team coordination across projects</li>
+          <li>Participation in awareness activities including Women's Health Day</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-meta">Education · Workshop</div>
+        <div class="tl-title">Workshop Organiser</div>
+        <div class="tl-org">Scientific & Community Events</div>
+        <ul class="tl-bullets">
+          <li>Developed communication and teaching skills through hands-on facilitation</li>
+          <li>Delivered educational content to peers and community members</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-meta">Internship · Public Health</div>
+        <div class="tl-title">Professional Intern</div>
+        <div class="tl-org">Public Health Institution — Oum El Bouaghi</div>
+        <ul class="tl-bullets">
+          <li>Gained hands-on laboratory and clinical environment exposure</li>
+          <li>Applied academic knowledge to real-world public health challenges</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-meta">Internship · Industrial</div>
+        <div class="tl-title">Industrial Intern</div>
+        <div class="tl-org">Industrial and Commercial Complex of Sidi Rghis Mills — Oum El Bouaghi</div>
+        <ul class="tl-bullets">
+          <li>Observed industrial biotechnology and quality control processes</li>
+          <li>Understood large-scale production workflows and safety standards</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-meta">Bioinformatics & Computing</div>
+        <div class="tl-title">Bioinformatics & Programming Skills</div>
+        <div class="tl-org">Self-directed & Academic Training</div>
+        <ul class="tl-bullets">
+          <li>Basic knowledge of bioinformatics tools for biological data analysis</li>
+          <li>Familiarity with databases like NCBI and sequence retrieval</li>
+          <li>Introduction to Python for scientific applications</li>
+          <li>Data analysis and interpretation of biological datasets</li>
+          <li>Problem-solving using computational approaches</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── EDUCATION ───────────────────────────────── -->
+  <section id="education">
+    <div class="section-label reveal">Academic Background</div>
+    <h2 class="section-title reveal">Education &amp; <em>training</em></h2>
+
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <div class="edu-badge"><i class="fa-solid fa-graduation-cap"></i> Master's Degree</div>
+        <div class="edu-degree">Microbial Biotechnology</div>
+        <div class="edu-inst">National Higher School of Biotechnology — Constantine</div>
+        <div class="edu-detail">Current orientation · Ongoing</div>
+      </div>
+
+      <div class="edu-card reveal">
+        <div class="edu-badge"><i class="fa-solid fa-flask"></i> Bachelor's Level</div>
+        <div class="edu-degree">Biotechnology</div>
+        <div class="edu-inst">National Higher School of Biotechnology — Constantine</div>
+        <div class="edu-detail">Foundation studies in biotechnology sciences</div>
+      </div>
+
+      <div class="edu-card reveal">
+        <div class="edu-badge"><i class="fa-solid fa-award"></i> Baccalauréat</div>
+        <div class="edu-degree">Scientific Baccalauréat</div>
+        <div class="edu-inst">Oum El Bouaghi</div>
+        <div class="edu-detail">Grade: 15.47 / 20 — Distinction</div>
+      </div>
+
+      <div class="edu-card reveal">
+        <div class="edu-badge"><i class="fa-solid fa-certificate"></i> Certifications</div>
+        <div class="edu-degree">Professional Certifications</div>
+        <div class="edu-inst">Various Institutions</div>
+        <div class="edu-detail">Statistical Analysis · Experimental Design · AI</div>
+      </div>
+    </div>
+
+    <div style="margin-top:3.5rem">
+      <p class="section-label reveal" style="margin-bottom:1.2rem">Certified In</p>
+      <div class="cert-grid reveal">
+        <div class="cert-pill"><i class="fa-solid fa-chart-bar"></i> Statistical Analysis (ANOVA, Regression)</div>
+        <div class="cert-pill"><i class="fa-solid fa-flask"></i> Experimental Design (DOE)</div>
+        <div class="cert-pill"><i class="fa-solid fa-diagram-project"></i> Data Modelling & Optimisation</div>
+        <div class="cert-pill"><i class="fa-solid fa-robot"></i> Basic Artificial Intelligence (ANN)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ─────────────────────────────────── -->
+  <section id="contact">
+    <div class="section-label reveal">Get In Touch</div>
+    <h2 class="section-title reveal">Let's <em>connect</em></h2>
+
+    <div class="contact-wrap">
+      <div class="contact-info reveal">
+        <a href="tel:0541471876" class="contact-item ci-phone">
+          <div class="ci-icon"><i class="fa-solid fa-phone"></i></div>
+          <div>
+            <div class="ci-label">Phone</div>
+            <div class="ci-value">0541 471 876</div>
+          </div>
+        </a>
+        <a href="mailto:ayaata0406@gmail.com" class="contact-item ci-email">
+          <div class="ci-icon"><i class="fa-solid fa-envelope"></i></div>
+          <div>
+            <div class="ci-label">Email</div>
+            <div class="ci-value">ayaata0406@gmail.com</div>
+          </div>
+        </a>
+        <div class="contact-item ci-loc">
+          <div class="ci-icon"><i class="fa-solid fa-location-dot"></i></div>
+          <div>
+            <div class="ci-label">Location</div>
+            <div class="ci-value">Oum El Bouaghi, Algeria</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-message reveal">
+        <h3>Open to opportunities &amp; <em
+            style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--sage-dk)">collaboration</em>
+        </h3>
+        <p>
+          Whether you're looking for a motivated intern, a research collaborator, or simply want to exchange ideas about
+          biotechnology, bioinformatics, or science communication — I'd love to hear from you.
+        </p>
+        <a href="mailto:ayaata0406@gmail.com" class="btn btn-primary" style="width:fit-content">
+          <i class="fa-solid fa-paper-plane"></i> Send a Message
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ──────────────────────────────────── -->
+  <footer>
+    <p>Crafted with <span>♥</span> · Taleb Aya Hanifa · Biotechnology Portfolio · Algeria 2025</p>
+  </footer>
+
+  <script>
+    /* Nav scroll shadow */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    /* Mobile burger */
+    const burger = document.getElementById('burger');
+    const navLinks = document.getElementById('navLinks');
+    burger.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    /* Scroll reveal */
+    const revealEls = document.querySelectorAll('.reveal, .tl-item');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          const delay = e.target.dataset.delay || 0;
+          setTimeout(() => e.target.classList.add('visible'), delay);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach((el, i) => {
+      el.dataset.delay = (i % 4) * 80;
+      io.observe(el);
+    });
+  </script>
+</body>
+
+</html>
